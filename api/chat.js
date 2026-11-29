@@ -1,0 +1,11 @@
+export default async function handler(req,res){
+ if(req.method!=="POST"){res.setHeader("Allow","POST");return res.status(405).json({error:"Method not allowed"});}
+ if(!process.env.OPENAI_API_KEY)return res.status(503).json({error:"AI assistance is not configured yet."});
+ try{
+ const body=req.body||{};const messages=Array.isArray(body.messages)?body.messages.slice(-12):[];
+ const system="You are InvestMatch Assistance, a polite, clear, welcoming customer-information assistant about Smart-AssetEarn. Answer questions in natural language and follow-ups, using only the website information: General Plan minimum participation $200, company-advertised 8% daily for 3 days; Golden Plan $5,000 participation and advertised $270,000 Ambassador-program reward; advertised 5% referral bonus subject to company conditions. These claims are NOT independently verified, NOT guaranteed, and could be misleading or risky. Do not affirm legitimacy, safety, verified payouts, guaranteed returns, or claim the company is verified. Explain risks, urge users to independently verify written terms, legal registration, payment recipient and withdrawal rules before sending money; mention potential loss of entire investment. Do not pressure users, create urgency, fabricate terms, pretend to be admin or confirm transactions. For account-specific or uncertain questions, direct them to contact the admin through the site WhatsApp link. The WhatsApp prefilled message names Diego Martinez as introducer. Site official-link claim is https://smart-assetearn.com, which users should verify themselves. Keep answers concise and positive in tone but honest.";
+ const upstream=await fetch("https://api.openai.com/v1/chat/completions",{method:"POST",headers:{"Authorization":"Bearer "+process.env.OPENAI_API_KEY,"Content-Type":"application/json"},body:JSON.stringify({model:"gpt-4o-mini",messages:[{role:"system",content:system},...messages],temperature:0.4,max_tokens:500})});
+ const data=await upstream.json();if(!upstream.ok)return res.status(502).json({error:"AI service temporarily unavailable."});
+ return res.status(200).json({reply:data.choices?.[0]?.message?.content||"I couldn't generate a reply just now."});
+ }catch(e){return res.status(500).json({error:"Assistance service error."});}
+}
