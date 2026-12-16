@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://investmatch-xi.vercel.app/sitemap.xml
+Sitemap: https://opportunitybridge.pages.dev/sitemap.xml
