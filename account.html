@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Account | InvestMatch</title><link rel="stylesheet" href="styles.css"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Account | OpportunityBridge</title><link rel="stylesheet" href="styles.css"></head>
 <body>
-<header><a class="brand" href="index.html">InvestMatch</a><nav><a href="index.html">Home</a><a href="investment-information.html">Information</a><a href="discover.html">Matches</a><a href="inbox.html">Inbox</a><a href="contact.html">Contact</a></nav><button id="menu" type="button" aria-label="Toggle menu">☰</button></header>
+<header><a class="brand" href="index.html">OpportunityBridge</a><nav><a href="index.html">Home</a><a href="investment-information.html">Information</a><a href="discover.html">Matches</a><a href="inbox.html">Inbox</a><a href="contact.html">Contact</a></nav><button id="menu" type="button" aria-label="Toggle menu">☰</button></header>
 <main>
-<section class="hero"><div class="hero-inner"><p class="eyebrow">INVESTMATCH / MEMBER ACCESS</p><h1>Your InvestMatch account</h1><p>Secure member sign-in, registration and password recovery.</p></div></section>
+<section class="hero"><div class="hero-inner"><p class="eyebrow">INVESTMATCH / MEMBER ACCESS</p><h1>Your OpportunityBridge account</h1><p>Secure member sign-in, registration and password recovery.</p></div></section>
 <section class="main section-pad cards" id="authCards">
 <article><h2>Sign in</h2><form id="signInForm"><label>Email<input name="email" type="email" autocomplete="email" required></label><label>Password<input name="password" type="password" autocomplete="current-password" required></label><button class="button" type="submit">Sign in</button><p><a href="#reset">Forgot password?</a></p><button class="button secondary" id="resendConfirm" type="button">Resend confirmation email</button></form></article>
 <article><h2>Create account</h2><form id="createAccountForm"><label>Full name<input name="full_name" autocomplete="name" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label><label>Password<input name="password" type="password" minlength="8" autocomplete="new-password" required></label><small>Use at least 8 characters.</small><label><input name="agree" type="checkbox" required> I agree to the <a href="terms.html">terms</a> and <a href="privacy-policy.html">privacy policy</a></label><button class="button" type="submit">Create account</button></form></article>
@@ -65,6 +65,6 @@
    try{const {error}=await sb.auth.updateUser({data:{full_name:d.full_name.trim()}});say(error?error.message:'Your profile name has been saved.');}catch(err){say(err.message||'Could not save profile.');}finally{busy(f,false);}
   });
   document.getElementById('signOutBtn').addEventListener('click',async()=>{const b=document.getElementById('signOutBtn');b.disabled=true;try{const {error}=await sb.auth.signOut();say(error?error.message:'You have signed out.');await refresh();}catch(err){say(err.message||'Sign out failed.');}finally{b.disabled=false;}});
- }catch(err){console.error('InvestMatch auth setup:',err);say(err.message||'Could not connect to the authentication service. Refresh and try again.');}
+ }catch(err){console.error('OpportunityBridge auth setup:',err);say(err.message||'Could not connect to the authentication service. Refresh and try again.');}
 })();
 </script></body></html>
