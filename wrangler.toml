@@ -1,0 +1,11 @@
+name = "opportunitybridge-discovery"
+main = "workers/sync-opportunities.js"
+compatibility_date = "2026-12-16"
+
+[[d1_databases]]
+binding = "OPPORTUNITY_DB"
+database_name = "opportunitybridge"
+database_id = "191134b4-0c45-4aff-acfc-bda1d4a75be6"
+
+[triggers]
+crons = ["0 */6 * * *"]
